@@ -2,5 +2,9 @@
   // Учебный режим: без AI-подсказок серым текстом (Kilo Code, Copilot и т.п.).
   // Обычный IntelliSense (выпадающий список методов) остаётся.
   // Вернуть подсказки: поставить true или удалить этот файл.
-  "editor.inlineSuggest.enabled": false
+  "editor.inlineSuggest.enabled": false,
+
+  // Prettier форматирует файл при каждом сохранении (Ctrl+S)
+  "editor.defaultFormatter": "esbenp.prettier-vscode",
+  "editor.formatOnSave": true
 }
