@@ -56,6 +56,19 @@ const classes: GymClass[] = [
   },
 ];
 
+type Membership = {
+  type: string;
+  expireAt: string;
+};
+
+type Member = {
+  name: string;
+  membership: Membership | null;
+  bookedClassIds: number[];
+};
+
+type ClassCardProps = { gymClass: GymClass };
+
 const getFreeSpots = (gymClass: GymClass) => {
   return gymClass.capacity - gymClass.booked;
 };
@@ -68,9 +81,18 @@ const getTotalFreeSpots = (list: GymClass[]) =>
 const sortedClasses = classes.toSorted((a, b) => a.time.localeCompare(b.time));
 
 const formatFreeSpots = (cls: GymClass) => {
-  const receivedSpots: number = getFreeSpots(cls);
+  const receivedSpots = getFreeSpots(cls);
   return receivedSpots > 0 ? `Свободных мест: ${receivedSpots}` : "Мест нет";
 };
+
+function ClassCard({ gymClass }: ClassCardProps) {
+  return (
+    <li>
+      {gymClass.time} · {gymClass.title} · {gymClass.trainer} ·{" "}
+      {formatPrice(gymClass.price)} · {formatFreeSpots(gymClass)}
+    </li>
+  );
+}
 
 export default function Home() {
   return (
@@ -82,10 +104,7 @@ export default function Home() {
 
       <ul className="text-gray-900">
         {sortedClasses.map((cls) => (
-          <li key={cls.id}>
-            {cls.time} · {cls.title} · {cls.trainer} · {formatPrice(cls.price)}{" "}
-            · {formatFreeSpots(cls)}
-          </li>
+          <ClassCard key={cls.id} gymClass={cls} />
         ))}
       </ul>
     </div>
