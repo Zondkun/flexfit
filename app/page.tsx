@@ -67,8 +67,10 @@ const getTotalFreeSpots = (list: GymClass[]) =>
 
 const sortedClasses = classes.toSorted((a, b) => a.time.localeCompare(b.time));
 
-const formatFreeSpots = (cls: GymClass) =>
-  getFreeSpots(cls) > 0 ? `Свободных мест: ${getFreeSpots(cls)}` : "Мест нет";
+const formatFreeSpots = (cls: GymClass) => {
+  const receivedSpots: number = getFreeSpots(cls);
+  return receivedSpots > 0 ? `Свободных мест: ${receivedSpots}` : "Мест нет";
+};
 
 export default function Home() {
   return (
