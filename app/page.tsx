@@ -78,8 +78,6 @@ const formatPrice = (price: number) => `${price} ₽`;
 const getTotalFreeSpots = (list: GymClass[]) =>
   list.reduce((sum, cls) => sum + getFreeSpots(cls), 0);
 
-const sortedClasses = classes.toSorted((a, b) => a.time.localeCompare(b.time));
-
 const formatFreeSpots = (cls: GymClass) => {
   const receivedSpots = getFreeSpots(cls);
   return receivedSpots > 0 ? `Свободных мест: ${receivedSpots}` : "Мест нет";
@@ -94,12 +92,29 @@ function ClassCard({ gymClass }: ClassCardProps) {
   );
 }
 
+function bookClass(list: GymClass[], classId: number) {
+  return list.map((cls) => {
+    if (cls.id === classId && getFreeSpots(cls) > 0)
+      return {
+        ...cls,
+        booked: cls.booked + 1,
+      };
+    return cls;
+  });
+}
+
+const afterFirstBooking = bookClass(classes, 3); // Пилатес - места есть
+const afterSecondBooking = bookClass(afterFirstBooking, 4); // Калланетика - заполнено
+const sortedClasses = afterSecondBooking.toSorted((a, b) =>
+  a.time.localeCompare(b.time),
+);
+
 export default function Home() {
   return (
     <div className="flex min-h-screen flex-col items-center justify-center bg-gray-100">
       <h1 className="mb-10 text-3xl font-bold text-gray-800">Расписание</h1>
       <p className="mb-5 text-3xl font-bold text-gray-600">
-        Всего свободных мест: {getTotalFreeSpots(classes)}
+        Всего свободных мест: {getTotalFreeSpots(afterSecondBooking)}
       </p>
 
       <ul className="text-gray-900">
