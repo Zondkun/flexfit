@@ -6,5 +6,8 @@
 
   // Prettier форматирует файл при каждом сохранении (Ctrl+S)
   "editor.defaultFormatter": "esbenp.prettier-vscode",
-  "editor.formatOnSave": true
+  "editor.formatOnSave": true,
+
+  // Новые файлы — с переносами LF (как в .gitattributes и Prettier), а не CRLF
+  "files.eol": "\n"
 }
