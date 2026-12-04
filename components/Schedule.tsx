@@ -1,14 +1,10 @@
 "use client";
-import { getTotalFreeSpots } from "@/lib/schedule";
+import { getTotalFreeSpots, bookClass } from "@/lib/schedule";
 import { ClassCard } from "./ClassCard";
 import { useState } from "react";
 import type { GymClass } from "@/types/gym";
 
 type ScheduleProps = { classes: GymClass[] };
-
-function handleBook(id: number) {
-  console.log("Запись на", id);
-}
 
 export function Schedule({ classes }: ScheduleProps) {
   const [classList, setClassList] = useState(classes);
@@ -16,6 +12,10 @@ export function Schedule({ classes }: ScheduleProps) {
   const sortedClasses = classList.toSorted((a, b) =>
     a.time.localeCompare(b.time),
   );
+
+  function handleBook(id: number) {
+    setClassList((prev) => bookClass(prev, id));
+  }
 
   return (
     <>
