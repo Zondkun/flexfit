@@ -6,6 +6,10 @@ import type { GymClass } from "@/types/gym";
 
 type ScheduleProps = { classes: GymClass[] };
 
+function handleBook(id: number) {
+  console.log("Запись на", id);
+}
+
 export function Schedule({ classes }: ScheduleProps) {
   const [classList, setClassList] = useState(classes);
 
@@ -20,7 +24,11 @@ export function Schedule({ classes }: ScheduleProps) {
       </p>
       <ul className="text-gray-900">
         {sortedClasses.map((cls) => (
-          <ClassCard key={cls.id} gymClass={cls} />
+          <ClassCard
+            key={cls.id}
+            gymClass={cls}
+            onBook={() => handleBook(cls.id)}
+          />
         ))}
       </ul>
     </>
